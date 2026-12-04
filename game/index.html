@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARUNIKA — Survey of the Seven Worlds</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game-canvas" width="1280" height="800"></canvas>
+
+  <header id="hud-top">
+    <div class="hud-brand">ARUNIKA <span>· SURVEI TUJUH DUNIA</span></div>
+    <div class="hud-stats">
+      <div class="stat"><label>BAHAN BAKAR</label><div class="meter"><div id="bar-fuel" class="meter-fill fuel"></div></div><b id="hud-fuel">100%</b></div>
+      <div class="stat"><label>LAMBUNG</label><div class="meter"><div id="bar-hull" class="meter-fill hull"></div></div><b id="hud-hull">100%</b></div>
+      <div class="stat"><label>BIJIH</label><b id="hud-ore">0</b></div>
+      <div class="stat"><label>KRISTAL</label><b id="hud-crystal">0</b></div>
+      <div class="stat"><label>DATA</label><b id="hud-data">0</b></div>
+      <div class="stat"><label>KREDIT</label><b id="hud-credits">0</b></div>
+      <div class="stat"><label>WAKTU</label><b id="hud-time">T+00:00</b></div>
+    </div>
+  </header>
+
+  <div id="flare-banner" class="flare-banner"></div>
+  <div id="flash-banner" class="flash-banner"></div>
+
+  <aside id="mission-panel" class="panel">
+    <h2>MISI SURVEI</h2>
+    <div id="checklist"></div>
+  </aside>
+
+  <aside id="log-panel" class="panel">
+    <h2>LOG PENEMUAN</h2>
+    <div id="log-list"></div>
+  </aside>
+
+  <div id="minimap-wrap">
+    <div class="minimap-title">PETA GUGUS ARUNIKA</div>
+    <canvas id="minimap" width="200" height="200"></canvas>
+  </div>
+
+  <div id="controls-bar">
+    <button id="btn-scan" class="ctl" disabled>PINDAI [E]</button>
+    <button id="btn-dock" class="ctl" disabled>DOK [E]</button>
+    <button id="btn-mute" class="ctl">🔊 SUARA</button>
+    <button id="btn-restart" class="ctl">↻ ULANGI</button>
+    <span class="hint">WASD / panah: dorong &amp; belok · Klik planet: autopilot · E: pindai / dok</span>
+  </div>
+
+  <div id="title-screen" class="overlay">
+    <div class="overlay-card">
+      <div class="game-kicker">GUGUS BINTANG ARUNIKA · TAHUN 2187</div>
+      <h1>ARUNIKA</h1>
+      <div class="game-sub">Survey of the Seven Worlds</div>
+      <p>KRI Arunika-1 berangkat dari Pelabuhan Arunika untuk mensurvei tujuh dunia
+      dan menemukan Bahtera Arunika — bahtera ekspedisi pertama yang hilang di sabuk asteroid.
+      Pindai setiap dunia, kumpulkan bijih, kristal, dan data, lalu jual muatan di pelabuhan
+      untuk mengisi bahan bakar dan memperbaiki lambung.</p>
+      <p class="warn-line">Awas: sabuk asteroid merusak lambung, dan suar matahari membakar kapal
+      di ruang terbuka. Berlindunglah di balik planet atau dok di stasiun.</p>
+      <button id="btn-start" class="big-btn">▶ MULAI MISI</button>
+      <div class="keys-line">WASD / ←↑→↓ terbang · klik planet untuk autopilot · E pindai / dok · M suara</div>
+    </div>
+  </div>
+
+  <div id="end-screen" class="overlay hidden">
+    <div class="overlay-card">
+      <h1 id="end-title" class="end-title won">★ MISI SELESAI ★</h1>
+      <p id="end-reason"></p>
+      <p id="end-stats" class="end-stats"></p>
+      <button id="btn-again" class="big-btn">▶ TERBANG LAGI</button>
+      <button id="btn-retry" class="big-btn hidden">↻ COBA LAGI</button>
+    </div>
+  </div>
+</div>
+
+<script src="src/state.js"></script>
+<script src="src/world.js"></script>
+<script src="src/physics.js"></script>
+<script src="src/render.js"></script>
+<script src="src/log.js"></script>
+<script src="src/input.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
