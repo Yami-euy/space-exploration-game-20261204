@@ -1,0 +1,344 @@
+/* ARUNIKA — interface styling: dark glass panels over the starfield,
+   amber accents for the fiction, green for discoveries, red for danger. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: #01020a;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #e8f2fa;
+  overflow: hidden;
+}
+
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 800px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+#game-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 800px;
+  display: block;
+  cursor: crosshair;
+}
+
+.hidden { display: none !important; }
+
+/* ---- top resource bar ---- */
+#hud-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 16px;
+  background: linear-gradient(180deg, rgba(3, 8, 20, 0.92), rgba(3, 8, 20, 0.55) 80%, transparent);
+  z-index: 5;
+}
+
+.hud-brand {
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 3px;
+  color: #ffd76a;
+  white-space: nowrap;
+}
+
+.hud-brand span {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #8fd8ff;
+}
+
+.hud-stats {
+  display: flex;
+  gap: 16px;
+  margin-left: auto;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 56px;
+}
+
+.stat label {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #9db8cc;
+}
+
+.stat b {
+  font-size: 17px;
+  color: #ffffff;
+}
+
+.meter {
+  width: 64px;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 2px 0;
+}
+
+.meter-fill { height: 100%; border-radius: 4px; }
+.meter-fill.fuel { background: #ffb347; width: 100%; }
+.meter-fill.hull { background: #2ec4b6; width: 100%; }
+
+/* ---- banners ---- */
+.flare-banner {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 7px 16px;
+  border-radius: 6px;
+  z-index: 6;
+  white-space: nowrap;
+}
+
+.flare-banner.warn {
+  background: rgba(255, 170, 0, 0.9);
+  color: #1a0d00;
+}
+
+.flare-banner.active {
+  background: rgba(220, 40, 20, 0.92);
+  color: #fff;
+  animation: blink 0.8s steps(2) infinite;
+}
+
+@keyframes blink { 50% { opacity: 0.55; } }
+
+.flash-banner {
+  position: absolute;
+  top: 110px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffb3a0;
+  text-shadow: 0 1px 4px #000;
+  z-index: 6;
+  white-space: nowrap;
+}
+
+/* ---- side panels ---- */
+.panel {
+  position: absolute;
+  top: 66px;
+  width: 268px;
+  background: rgba(4, 10, 24, 0.78);
+  border: 1px solid rgba(140, 220, 255, 0.25);
+  border-radius: 10px;
+  padding: 10px 12px;
+  z-index: 5;
+  backdrop-filter: blur(2px);
+}
+
+.panel h2 {
+  font-size: 12px;
+  letter-spacing: 2.5px;
+  color: #8fd8ff;
+  margin-bottom: 8px;
+}
+
+#mission-panel { left: 12px; }
+
+.check-row {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 13px;
+  padding: 3px 0;
+  color: #cfe3f2;
+}
+
+.check-row.done { color: #7dff9b; }
+
+.check-mark { width: 16px; text-align: center; font-weight: 800; }
+
+.check-name { flex: 1; }
+
+.check-res { font-size: 11px; color: #9db8cc; }
+
+.check-row.done .check-res { color: #7dff9b; }
+
+.check-total {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(140, 220, 255, 0.25);
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffd76a;
+}
+
+#log-panel { right: 12px; }
+
+#log-list {
+  max-height: 300px;
+  overflow-y: auto;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.log-line { padding: 3px 0; color: #d7e8f5; }
+
+.log-line .log-time { color: #8fd8ff; font-weight: 700; }
+
+.log-line.log-find { color: #7dff9b; }
+
+.log-line.log-warn { color: #ffb3a0; }
+
+/* ---- minimap ---- */
+#minimap-wrap {
+  position: absolute;
+  right: 12px;
+  bottom: 64px;
+  z-index: 5;
+  background: rgba(4, 10, 24, 0.78);
+  border: 1px solid rgba(140, 220, 255, 0.25);
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.minimap-title {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #8fd8ff;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+#minimap { display: block; border-radius: 6px; }
+
+/* ---- bottom controls ---- */
+#controls-bar {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  z-index: 5;
+}
+
+.ctl {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #e8f2fa;
+  background: rgba(10, 24, 48, 0.85);
+  border: 1px solid rgba(140, 220, 255, 0.45);
+  border-radius: 8px;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+
+.ctl:hover:not(:disabled) { background: rgba(30, 60, 100, 0.9); }
+
+.ctl:disabled { opacity: 0.45; cursor: default; }
+
+.hint {
+  font-size: 11.5px;
+  color: #9db8cc;
+  margin-left: 6px;
+}
+
+/* ---- overlays ---- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 4, 12, 0.62);
+  z-index: 10;
+}
+
+.overlay-card {
+  width: 640px;
+  background: rgba(5, 12, 28, 0.94);
+  border: 1px solid rgba(255, 215, 106, 0.5);
+  border-radius: 16px;
+  padding: 34px 40px;
+  text-align: center;
+  box-shadow: 0 0 60px rgba(255, 180, 60, 0.15);
+}
+
+.game-kicker {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: #8fd8ff;
+}
+
+.overlay-card h1 {
+  font-size: 64px;
+  letter-spacing: 14px;
+  color: #ffd76a;
+  margin: 6px 0 2px;
+}
+
+.game-sub {
+  font-size: 16px;
+  letter-spacing: 3px;
+  color: #cfe3f2;
+  margin-bottom: 18px;
+}
+
+.overlay-card p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #d7e8f5;
+  margin-bottom: 14px;
+}
+
+.warn-line { color: #ffb3a0; }
+
+.big-btn {
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #1a0d00;
+  background: #ffd76a;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 34px;
+  cursor: pointer;
+  margin-top: 6px;
+}
+
+.big-btn:hover { background: #ffe19a; }
+
+.keys-line {
+  margin-top: 16px;
+  font-size: 12px;
+  color: #9db8cc;
+}
+
+.end-title { font-size: 44px; letter-spacing: 6px; }
+
+.end-title.won { color: #7dff9b; }
+
+.end-title.lost { color: #ff7a5c; }
+
+.end-stats {
+  font-weight: 700;
+  color: #ffd76a;
+}
